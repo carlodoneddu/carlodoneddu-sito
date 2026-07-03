@@ -7,6 +7,7 @@ import Progetti from '../components/Progetti'
 import Collaborazioni from '../components/Collaborazioni'
 import Discografia from '../components/Discografia'
 import Concerti from '../components/Concerti'
+import NewsletterCTA from '../components/NewsletterCTA'
 import Footer from '../components/Footer'
 
 export const revalidate = 60
@@ -48,6 +49,7 @@ export default async function Home() {
         <Collaborazioni data={collaborazioni} />
         <Discografia data={discografia} />
         <Concerti data={concerti} />
+        <NewsletterCTA />
       </main>
       <Footer />
     </>
