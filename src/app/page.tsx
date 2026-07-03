@@ -1,3 +1,4 @@
+import type { Metadata } from 'next'
 import { client, bioQuery, progettiAttiviQuery, progettiPassatiQuery, collaborazioniQuery, nuovoDiscoQuery, concertiQuery, urlFor } from '../lib/sanity'
 import Nav from '../components/Nav'
 import Hero from '../components/Hero'
@@ -14,6 +15,22 @@ export const revalidate = 60
 
 const siteSettingsQuery = `*[_type == "siteSettings"][0]{ heroImmagine }`
 const discografiaQuery = `*[_type == "disco"] | order(ordine asc) { _id, titolo, anno, link, copertina{ asset->{ _id, url } } }`
+
+export async function generateMetadata(): Promise<Metadata> {
+  try {
+    const siteSettings = await client.fetch(siteSettingsQuery)
+    const heroImageUrl = siteSettings?.heroImmagine
+      ? urlFor(siteSettings.heroImmagine).width(1200).height(630).fit('crop').quality(85).url()
+      : undefined
+    if (!heroImageUrl) return {}
+    return {
+      openGraph: { images: [{ url: heroImageUrl, width: 1200, height: 630 }] },
+      twitter: { images: [heroImageUrl] },
+    }
+  } catch {
+    return {}
+  }
+}
 
 async function getData() {
   try {
