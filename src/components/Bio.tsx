@@ -18,10 +18,7 @@ export default function Bio({ data }: { data: any }) {
       `}</style>
       <section className="bio" id="bio" style={{ padding: '6rem 0' }}>
         <div className="container">
-          <div style={{ display: 'flex', alignItems: 'center', marginBottom: '0.5rem' }}>
-            <h2 className="sezione-titolo">Bio</h2>
-            <img src="https://cdn.sanity.io/images/5qfj2coi/production/6985a8f37369fb7929c5076ee2b609095a4ec533-1920x1860.png" alt="" style={{ width: 90, height: 'auto', marginLeft: '1rem', filter: 'drop-shadow(1px 2px 6px rgba(0,0,0,0.12))', transform: 'rotate(-4deg)' }} />
-          </div>
+          <h2 className="sezione-titolo">Bio</h2>
           <div className="sezione-linea" />
           <div className="bio-inner">
             <div className="bio-foto">
