@@ -1,8 +1,7 @@
 import type { Metadata } from 'next'
-import { client, bioQuery, progettiAttiviQuery, progettiPassatiQuery, collaborazioniQuery, nuovoDiscoQuery, concertiQuery, urlFor } from '../lib/sanity'
+import { client, progettiAttiviQuery, progettiPassatiQuery, collaborazioniQuery, nuovoDiscoQuery, concertiQuery, urlFor } from '../lib/sanity'
 import Nav from '../components/Nav'
 import Hero from '../components/Hero'
-import Bio from '../components/Bio'
 import NuovoDisco from '../components/NuovoDisco'
 import Progetti from '../components/Progetti'
 import Collaborazioni from '../components/Collaborazioni'
@@ -34,8 +33,7 @@ export async function generateMetadata(): Promise<Metadata> {
 
 async function getData() {
   try {
-    const [bio, progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia] = await Promise.all([
-      client.fetch(bioQuery),
+    const [progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia] = await Promise.all([
       client.fetch(progettiAttiviQuery),
       client.fetch(progettiPassatiQuery),
       client.fetch(collaborazioniQuery),
@@ -44,14 +42,14 @@ async function getData() {
       client.fetch(siteSettingsQuery),
       client.fetch(discografiaQuery),
     ])
-    return { bio, progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia }
+    return { progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia }
   } catch {
-    return { bio: null, progettiAttivi: [], progettiPassati: [], collaborazioni: [], nuovoDisco: null, concerti: [], siteSettings: null, discografia: [] }
+    return { progettiAttivi: [], progettiPassati: [], collaborazioni: [], nuovoDisco: null, concerti: [], siteSettings: null, discografia: [] }
   }
 }
 
 export default async function Home() {
-  const { bio, progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia } = await getData()
+  const { progettiAttivi, progettiPassati, collaborazioni, nuovoDisco, concerti, siteSettings, discografia } = await getData()
   const heroImageUrl = siteSettings?.heroImmagine
     ? urlFor(siteSettings.heroImmagine).width(1920).quality(85).url()
     : undefined
@@ -60,12 +58,11 @@ export default async function Home() {
       <Nav />
       <main>
         <Hero heroImage={heroImageUrl} />
-        <Bio data={bio} />
+        <Concerti data={concerti} />
         <NuovoDisco data={nuovoDisco} />
         <Progetti attivi={progettiAttivi} passati={progettiPassati} />
         <Collaborazioni data={collaborazioni} />
         <Discografia data={discografia} />
-        <Concerti data={concerti} />
         <NewsletterCTA />
       </main>
       <Footer />
