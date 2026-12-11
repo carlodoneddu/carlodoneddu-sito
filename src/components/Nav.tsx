@@ -13,7 +13,7 @@ export default function Nav() {
 
   const links = [
     { href: '#concerti', label: 'Concerti' },
-    { href: '#nuovo-disco', label: 'Nuovo Disco' },
+    { href: '#videoclip', label: 'Videoclip' },
     { href: '#progetti', label: 'Progetti' },
     { href: '#collaborazioni', label: 'Collaborazioni' },
     { href: '#discografia', label: 'Discografia' },
