@@ -3,6 +3,8 @@ const VIDEOCLIP = {
   titolo: 'Letterina di Dio',
   youtubeId: 'BFlMwH1y0W8',
   testo: 'Il primo singolo estratto dal nuovo disco "Canzoni contro questo tempo", in uscita a gennaio.',
+  soggetto: "Un'intelligenza artificiale prende coscienza di sé e si fa chiamare D.I.O. Cristo risorge in un capannone della zona industriale e attraversa i corridoi e gli scaffali di un centro commerciale, in cerca di un nuovo contatto con l'umanità. Una parabola distopica e grottesca, in cui la ribellione al consumismo incontra il sacrificio, girata tra riprese dal vero e intelligenza artificiale.",
+  regia: 'Regia di Carlo Doneddu',
   ascolta: 'https://bfan.link/letterina-di-dio',
 }
 
@@ -24,7 +26,11 @@ export default function NuovoDisco(_props: { data?: any }) {
               style={{ position: 'absolute', inset: 0, width: '100%', height: '100%', border: 0 }}
             />
           </div>
-          <p style={{ color: 'var(--testo-medio)', fontSize: '1rem', lineHeight: 1.8, maxWidth: '620px', marginTop: '2.5rem', marginBottom: '2rem' }}>{VIDEOCLIP.testo}</p>
+          <div style={{ maxWidth: '640px', marginTop: '2rem', marginBottom: '2.5rem' }}>
+            <p style={{ fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: 'var(--testo-chiaro)', marginBottom: '1.5rem' }}>{VIDEOCLIP.regia}</p>
+            <p style={{ fontFamily: 'Cormorant Garamond, serif', fontStyle: 'italic', fontSize: 'clamp(1.1rem, 2vw, 1.3rem)', color: 'var(--testo)', lineHeight: 1.6, marginBottom: '1.5rem' }}>{VIDEOCLIP.soggetto}</p>
+            <p style={{ color: 'var(--testo-medio)', fontSize: '0.95rem', lineHeight: 1.8 }}>{VIDEOCLIP.testo}</p>
+          </div>
           <a href={VIDEOCLIP.ascolta} target="_blank" rel="noopener noreferrer" style={{ fontSize: '0.7rem', letterSpacing: '0.3em', textTransform: 'uppercase', color: '#cc1212', border: '1px solid rgba(204,18,18,0.6)', padding: '0.9rem 2rem', textDecoration: 'none', display: 'inline-block' }}>Ascolta su tutte le piattaforme</a>
         </div>
       </div>
